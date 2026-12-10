@@ -11,7 +11,7 @@ window.DU_AN = [
     loai: 'game',
     ngay: '2026-12-10',
     anh: 'assets/du-an/rally.jpg',
-    link: '',
+    link: 'https://dua-xe.pages.dev/',
     mau: '#ff6a1a',
     tomTat: 'Game đua rally nhìn từ trên xuống, chạy hết chặng nhanh nhất có thể.',
     diem: [
