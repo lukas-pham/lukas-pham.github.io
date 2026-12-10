@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://lukas-pham.github.io/du-an.html">
+<title>Game &amp; ứng dụng cá nhân — Lukas Pham</title>
+<meta name="description" content="Các game và ứng dụng web cá nhân Lukas Pham làm cùng AI: Rally Đường Đất, Phòng Xả Xì Trét, Thị Lực Online. Chơi ngay trên trình duyệt, không cần cài.">
+<meta name="theme-color" content="#04071a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .hero { padding: 64px 0 28px; }
+  .hero h1 { margin: 14px 0 16px; }
+  .hero .lead { max-width: 640px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 26px; }
+  .filters button {
+    font: 600 0.9rem var(--font-sans); color: var(--copy); cursor: pointer;
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent;
+    transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .filters button:hover { border-color: var(--cyan); }
+  .filters button[aria-pressed="true"] { background: var(--cyan-soft); border-color: var(--cyan); color: var(--text); }
+  .filters button span { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); margin-left: 4px; }
+
+  .projects { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); padding-bottom: 72px; }
+  .proj {
+    --accent: var(--cyan);
+    display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--line); transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .proj:hover { border-color: color-mix(in srgb, var(--accent) 60%, transparent); transform: translateY(-3px); }
+  .proj__shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-solid); }
+  .proj__shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s var(--ease); }
+  .proj:hover .proj__shot img { transform: scale(1.03); }
+  .proj__type {
+    position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px;
+    font: 700 0.72rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase;
+    background: rgba(4, 7, 26, 0.82); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  .proj__new { position: absolute; top: 12px; right: 12px; padding: 4px 10px; border-radius: 999px; font: 700 0.72rem var(--font-mono); background: var(--ok); color: #04210f; }
+  .proj__body { display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 22px; flex: 1; }
+  .proj__head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .proj h2 { margin: 0; font-size: 1.35rem; color: var(--text); line-height: 1.25; }
+  .proj time { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+  .proj__sum { margin: 0; color: var(--copy); }
+  .proj ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 0.92rem; }
+  .proj li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+  .proj li::before { content: "▹"; color: var(--accent); font-family: var(--font-mono); }
+  .proj__note { margin: 0; font-size: 0.84rem; color: var(--warn); }
+  .proj__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .proj__tags span { font: 500 0.74rem var(--font-mono); color: var(--muted); padding: 3px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+  .proj__cta { margin-top: auto; padding-top: 6px; }
+  .proj__cta a {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px;
+    font-weight: 700; text-decoration: none; color: #04071a; background: var(--accent);
+  }
+  .proj__cta a:hover { filter: brightness(1.1); }
+  .proj__cta .soon { display: inline-block; padding: 10px 18px; border-radius: 10px; border: 1px dashed var(--line-2); color: var(--muted); font-weight: 600; }
+
+  .proj--next { align-items: center; justify-content: center; text-align: center; padding: 36px 26px; border-style: dashed; min-height: 280px; gap: 10px; }
+  .proj--next:hover { transform: none; border-color: var(--line-2); }
+  .proj--next .big { font-size: 2.4rem; line-height: 1; color: var(--muted); }
+  .proj--next b { color: var(--text); font-size: 1.1rem; }
+  .proj--next p { margin: 0; color: var(--muted); max-width: 280px; font-size: 0.92rem; }
+
+  .empty { color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) {
+    .proj, .proj__shot img { transition: none; }
+    .proj:hover, .proj:hover .proj__shot img { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="index.html" aria-label="Lukas Pham, trang chính">
+      <span class="brand__mark" aria-hidden="true">LP</span>
+      <span>Lukas Pham<small>GAME &amp; ỨNG DỤNG</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Trang">
+      <a href="index.html">Trang chính</a>
+      <a href="#du-an">Dự án</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Dự án cá nhân · làm cùng AI</span>
+      <h1 class="display">Game &amp; ứng dụng <br>chơi ngay trên trình duyệt</h1>
+      <p class="lead">Những thứ mình làm ngoài giờ: game nhỏ để xả stress, đua xe cho vui, và công cụ kiểm tra mắt tại nhà. Không cần cài đặt, mở bằng điện thoại hay máy tính đều được. Trang này cập nhật mỗi khi có dự án mới.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+
+  <section id="du-an">
+    <div class="container">
+      <div class="filters" role="group" aria-label="Lọc dự án" id="filters"></div>
+      <div class="projects" id="projects" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container"><span id="updated">© 2026 Lukas Pham</span><span><a href="index.html">Trang chính</a> · <a href="https://github.com/lukas-pham" target="_blank" rel="noopener">GitHub</a></span></div>
+</footer>
+
+<script src="assets/du-an/projects.js"></script>
+<script>
+  (function () {
+    'use strict';
+    var LOAI = { game: 'Game', 'ung-dung': 'Ứng dụng' };
+    var list = (window.DU_AN || []).slice().sort(function (a, b) { return a.ngay < b.ngay ? 1 : -1; });
+    var box = document.getElementById('projects');
+    var filter = 'all';
+
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+    function fmtDate(s) {
+      var p = s.split('-');
+      return p[2] + '/' + p[1] + '/' + p[0];
+    }
+    // dự án cập nhật trong 14 ngày gần nhất được gắn nhãn "Mới"
+    function isNew(s) { return Date.now() - new Date(s + 'T00:00:00').getTime() < 14 * 864e5; }
+
+    function card(p) {
+      var c = el('article', 'proj');
+      c.style.setProperty('--accent', p.mau || '#00e5ff');
+      c.id = p.id;
+
+      var shot = el(p.link ? 'a' : 'div', 'proj__shot');
+      if (p.link) { shot.href = p.link; shot.target = '_blank'; shot.rel = 'noopener'; shot.tabIndex = -1; }
+      var img = el('img');
+      img.src = p.anh; img.alt = 'Ảnh chụp ' + p.ten; img.loading = 'lazy'; img.width = 960; img.height = 600;
+      shot.append(img, el('span', 'proj__type', LOAI[p.loai] || p.loai));
+      if (isNew(p.ngay)) shot.append(el('span', 'proj__new', 'Mới'));
+
+      var body = el('div', 'proj__body');
+      var head = el('div', 'proj__head');
+      var t = el('time', null, fmtDate(p.ngay));
+      t.dateTime = p.ngay;
+      t.title = 'Cập nhật gần nhất';
+      head.append(el('h2', null, p.ten), t);
+      body.append(head, el('p', 'proj__sum', p.tomTat));
+
+      var ul = el('ul');
+      (p.diem || []).forEach(function (d) { ul.append(el('li', null, d)); });
+      body.append(ul);
+      if (p.luuY) body.append(el('p', 'proj__note', p.luuY));
+
+      var tags = el('div', 'proj__tags');
+      (p.the || []).forEach(function (x) { tags.append(el('span', null, x)); });
+      body.append(tags);
+
+      var cta = el('div', 'proj__cta');
+      if (p.link) {
+        var a = el('a', null, (p.loai === 'game' ? 'Chơi ngay' : 'Mở ứng dụng') + ' →');
+        a.href = p.link; a.target = '_blank'; a.rel = 'noopener';
+        cta.append(a);
+      } else cta.append(el('span', 'soon', 'Sắp có link chơi online'));
+      body.append(cta);
+
+      c.append(shot, body);
+      return c;
+    }
+
+    function nextCard() {
+      var c = el('article', 'proj proj--next');
+      c.append(el('span', 'big', '＋'), el('b', null, 'Dự án tiếp theo'), el('p', null, 'Đang làm. Ghé lại sau nhé, dự án mới sẽ hiện ở đây.'));
+      return c;
+    }
+
+    function render() {
+      box.innerHTML = '';
+      var shown = list.filter(function (p) { return filter === 'all' || p.loai === filter; });
+      shown.forEach(function (p) { box.append(card(p)); });
+      if (!shown.length) box.append(el('p', 'empty', 'Chưa có dự án nào trong mục này.'));
+      if (filter === 'all') box.append(nextCard());
+    }
+
+    // nút lọc, kèm số lượng
+    var fbox = document.getElementById('filters');
+    [['all', 'Tất cả'], ['game', 'Game'], ['ung-dung', 'Ứng dụng']].forEach(function (f) {
+      var n = f[0] === 'all' ? list.length : list.filter(function (p) { return p.loai === f[0]; }).length;
+      if (!n && f[0] !== 'all') return;
+      var b = el('button', null, f[1]);
+      b.type = 'button';
+      b.append(el('span', null, String(n)));
+      b.setAttribute('aria-pressed', String(f[0] === filter));
+      b.addEventListener('click', function () {
+        filter = f[0];
+        fbox.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        render();
+      });
+      fbox.append(b);
+    });
+
+    var games = list.filter(function (p) { return p.loai === 'game'; }).length;
+    var stats = document.getElementById('stats');
+    [[games + ' game', 'chip chip--cyan'], [(list.length - games) + ' ứng dụng', 'chip chip--ai'], ['Miễn phí · không cần cài', 'chip chip--ok']].forEach(function (s) {
+      stats.append(el('span', s[1], s[0]));
+    });
+    if (list.length) document.getElementById('updated').textContent = '© 2026 Lukas Pham · Cập nhật ' + fmtDate(list[0].ngay);
+
+    render();
+  })();
+</script>
+</body>
+</html>
